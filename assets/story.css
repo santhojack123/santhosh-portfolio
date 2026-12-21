@@ -1,0 +1,29 @@
+#about{background:radial-gradient(ellipse 44% 39% at 76% 27%,#5126ad4d,transparent)}
+.bio{padding-right:6%}
+#about h2{font-size:clamp(54px,6.7vw,112px);line-height:.99;letter-spacing:-.073em;margin:24px 0 30px}
+.bio em,.motto em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#8cf6ff;letter-spacing:-.045em}
+.bio em{display:block;padding:0 .08em .1em 0}
+@supports (background-clip:text){
+.bio em,.motto em{background:linear-gradient(105deg,#65fff1 4%,#92baff 38%,#c8a5ff 65%,#ffa7db 96%);background-clip:text;color:transparent}
+}
+#about .bio p{font-size:clamp(17px,1.3vw,22px);line-height:1.58;max-width:42em;letter-spacing:-.012em;margin-bottom:18px}
+#about .bio .intro{font-size:clamp(21px,1.75vw,30px);color:white;line-height:1.34;letter-spacing:-.03em}
+.bio strong{color:#73f7eb;font-weight:600}
+.bio p:last-child strong{color:#ffb3df}
+.future{grid-column:1/-1;margin-top:clamp(44px,5vw,88px);padding-top:36px;border-top:1px solid #ffffff26}
+.future h3{font-size:clamp(32px,3.3vw,56px);letter-spacing:-.052em;margin:0 0 32px}
+.future h3 span{color:#ff9cdf}
+.future ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;counter-reset:goal}
+.future li{--ink:#67ede2;color:#cdd1e6;font-size:clamp(16px,1.22vw,21px);line-height:1.55;counter-increment:goal}
+.future li:nth-child(2){--ink:#c5abff}
+.future li:nth-child(3){--ink:#ffa8d2}
+.future strong{display:block;font-size:clamp(20px,1.65vw,28px);letter-spacing:-.035em;line-height:1.2;color:var(--ink);margin-bottom:12px}
+.future li:before{content:counter(goal,decimal-leading-zero);display:block;color:var(--ink);font:14px monospace;margin-bottom:14px}
+#about .motto{margin:clamp(45px,6vw,96px) auto 0;max-width:100%;width:100%;padding:40px 4% 20px;background:radial-gradient(ellipse at 50% 0%,#713ebe35,transparent 72%)}
+.motto figcaption{color:#cfbaff;font:12px monospace;text-transform:uppercase;letter-spacing:.23em;margin-bottom:20px}
+.motto figcaption:before,.motto figcaption:after{content:"";width:44px;height:1px;background:#ab94ed80}
+.motto blockquote{font:600 clamp(26px,3.15vw,54px)/1.22 Arial,sans-serif;letter-spacing:-.045em;margin:auto;max-width:25em;text-wrap:balance}
+.motto em{font-size:1.12em}
+@media(max-width:900px){.future ol{grid-template-columns:1fr;gap:24px}.future li{position:relative;padding-left:40px}.future li:before{position:absolute;left:0;top:5px}.future strong{margin-bottom:6px}}
+@media(max-width:760px){.bio{padding:0}#about h2{font-size:clamp(52px,13vw,76px)}#about .motto{padding:30px 1% 0}}
+@media(forced-colors:active){.bio em,.motto em{color:CanvasText}}

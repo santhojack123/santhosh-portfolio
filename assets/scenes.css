@@ -1,0 +1,45 @@
+header .autograph{width:clamp(144px,15vw,202px)}
+header .autograph path{stroke-width:5}
+header .autograph path+path{stroke-width:2.5}
+@media(max-width:480px){header .autograph{width:36vw}nav{gap:3vw;font-size:13px}}
+.cards article{overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0 0 auto;width:100%;height:195px;color:var(--tone);opacity:.48;transition:opacity .45s;pointer-events:none;mask-image:linear-gradient(transparent,#000 28%,#000 77%,transparent);z-index:-1}
+article:hover .scene{opacity:.85}
+article small{z-index:2;text-shadow:0 1px 4px #050817}
+.model:before{content:"";position:absolute;width:180px;height:100%;background:radial-gradient(ellipse,#10132a 14%,transparent 71%)}
+.analysis{grid-column:1/-1}
+@media(min-width:621px){
+.analysis{display:grid;grid-template-columns:43% 1fr;align-content:center;column-gap:5%}
+.analysis .scene{width:46%;height:88%;top:6%;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+.analysis .model{grid-row:1/4;align-self:center}
+.analysis h3,.analysis p,.analysis .tags{grid-column:2}
+.analysis h3{margin-top:0}
+.analysis p{max-width:38em}
+}
+@media(max-width:620px){.scene{height:168px}}
+@media(prefers-reduced-motion:no-preference){
+.belt{animation:convey 13s linear infinite}
+.ping{animation:ripple 3s ease-out var(--d) infinite}
+.grow{animation:rise 3.7s ease-in-out var(--d) infinite alternate}
+.trace{stroke-dasharray:1;animation:line 5s ease-in-out infinite}
+.window{transform-box:fill-box;transform-origin:center;animation:panel 5s ease-in-out var(--d) infinite alternate}
+article:not(.visible) .scene *,article:not(.visible) .solid,.paused .scene *{animation-play-state:paused}
+@keyframes convey{to{transform:translateX(-440px)}}
+@keyframes ripple{from{transform:scale(.8);opacity:1}to{transform:scale(4.4);opacity:0}}
+@keyframes rise{from{transform:scaleY(.35)}to{transform:scaleY(1.12)}}
+@keyframes line{0%{stroke-dashoffset:1}65%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes panel{from{transform:perspective(340px) rotateY(-32deg) rotateZ(-9deg) translateY(14px)}to{transform:perspective(340px) rotateY(28deg) rotateZ(6deg) translateY(-13px)}}
+}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.socials a{display:flex;align-items:center;gap:14px;padding:24px 18px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 10%,#111326),#101225);border:1px solid #ffffff29;border-radius:19px;transition:.3s}
+.socials svg,.socials b{color:var(--accent)}
+.socials svg{width:33px;flex:none}
+.socials span{font-size:14px;color:#c1c5dd}
+.socials strong{display:block;color:white;font-size:19px;margin-bottom:6px}
+.socials b{margin-left:auto;font:22px Arial;transition:.3s}
+.socials a:is(:hover,:focus-visible){border-color:var(--accent);transform:translateY(-5px);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 14%,transparent)}
+.socials a:hover b{transform:translate(2px,-3px)}
+@media(prefers-reduced-motion:no-preference){.socials svg{animation:drift 3s ease-in-out var(--delay) infinite alternate}.paused .socials svg{animation-play-state:paused}@keyframes drift{to{transform:translateY(-4px);filter:drop-shadow(0 0 7px currentColor)}}}
+@media(max-width:1170px){.socials{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.socials{grid-template-columns:1fr}nav{font-size:13px;gap:3vw}header .autograph{width:31vw}}
+@media(max-width:385px){nav a:first-child{display:none}}
