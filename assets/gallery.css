@@ -1,0 +1,22 @@
+.album{--glow:#ac85ff;position:relative;isolation:isolate}
+.album:before{content:"";position:absolute;inset:5% 14% 28%;background:var(--glow);opacity:.32;filter:blur(58px);border-radius:45%;z-index:-1;transition:background .65s}
+.deck{cursor:pointer;outline-offset:5px}
+.deck img{transition:transform .76s cubic-bezier(.19,.82,.21,1),opacity .55s,filter .55s,box-shadow .5s;border:1px solid #ffffff54;pointer-events:auto;cursor:pointer}
+.deck img[data-pos="0"]{cursor:pointer;transform:translateZ(22px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));box-shadow:0 24px 46px #0008,0 0 0 2px var(--glow),0 0 32px color-mix(in srgb,var(--glow) 40%,transparent)}
+.deck img[data-pos="2"],.deck img[data-pos="-2"]{pointer-events:none}
+.deck img[data-pos="2"]{transform:translate3d(64%,0,-380px) rotateY(-72deg)}
+.deck img[data-pos="-2"]{transform:translate3d(-64%,0,-380px) rotateY(72deg)}
+.deck img:is([data-pos="1"],[data-pos="-1"]):hover{filter:brightness(1)}
+.strip{display:flex;justify-content:center;gap:2%;margin-top:38px}
+.strip button{padding:0;width:10%;max-width:53px;aspect-ratio:1;border-radius:10px;overflow:hidden;opacity:.57;transition:.35s}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip button:hover,.strip [aria-pressed=true]{opacity:1;transform:translateY(-4px);border-color:white}
+.strip [aria-pressed=true]{box-shadow:0 0 0 2px var(--glow)}
+.controls{margin-top:20px}
+.controls button{transition:transform .25s,background .25s}
+.controls button:hover{transform:scale(1.12)}
+.signature{width:clamp(156px,18vw,258px);display:block}
+.signature svg{display:block;width:100%;filter:drop-shadow(0 2px 9px #8584ff5c)}
+.signature path{stroke-dasharray:1500;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.signature.write path,.signature:hover path{animation:write 1.65s ease-out backwards}.signature.write path+path{animation-delay:.38s}@keyframes write{from{stroke-dashoffset:1500}}}
+@media(prefers-reduced-motion:reduce){.album:before,.strip button,.controls button{transition:none}}
